@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Ana — CZK English</title>
+
+  <style>
+    :root{
+      --page-bg: #f4f7fa;
+      --card-bg: #fff;
+      --accent: #2f86e6;
+      --accent-dark: #1f6fd1;
+      --green: #36b37e;
+      --muted: #6b7280;
+      --border: #e6eef8;
+      --box-radius: 12px;
+      --card-width: 720px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      background:var(--page-bg);
+      font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:48px 20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--card-width);
+      background:var(--card-bg);
+      border-radius:18px;
+      padding:28px;
+      box-shadow:0 6px 22px rgba(33,47,60,0.06);
+      border:1px solid rgba(15,33,64,0.03);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:8px;
+    }
+
+    .badge{
+      background:linear-gradient(180deg,#fff,#f2fbff);
+      border:1px solid var(--border);
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--accent);
+      font-weight:700;
+      font-size:0.85rem;
+    }
+
+    h1{
+      margin:0;
+      font-size:1.3rem;
+      color:#0f1724;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:0.92rem;
+      margin-top:6px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 14px rgba(47,134,230,0.12);
+    }
+
+    .btn.secondary{
+      background:#fff;
+      color:var(--accent);
+      border:1px solid var(--border);
+      box-shadow:none;
+    }
+
+    main{margin-top:18px;}
+    section{margin-top:18px;}
+
+    .panel{
+      background:#fbfdff;
+      border-radius:12px;
+      padding:16px;
+      border:1px solid var(--border);
+    }
+
+    .outline-card{
+      border-radius:10px;
+      border:1px solid var(--border);
+      padding:16px;
+      background:#fff;
+    }
+
+    .vocab-grid{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .vocab{
+      flex:1;
+      min-width:220px;
+      border-radius:10px;
+      padding:14px;
+      border:2px solid #dfeefe;
+      background:#fff;
+    }
+
+    .vocab.green{
+      border-color:#c9f3dc;
+      background:#f5fff6;
+    }
+
+    .vocab h3{
+      margin:0;
+      font-size:1rem;
+      color:#154360;
+    }
+
+    .vocab p{
+      margin:8px 0 0 0;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    .media-row{
+      display:flex;
+      gap:14px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .media-btn{
+      background:#fff;
+      border:1px solid var(--border);
+      padding:12px 16px;
+      border-radius:10px;
+      font-weight:700;
+      color:var(--accent);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      min-width:200px;
+      justify-content:center;
+    }
+
+    .homework{
+      background:#f3fff6;
+      border:1px solid #d7f5df;
+      border-radius:10px;
+      padding:14px;
+      margin-top:10px;
+    }
+
+    .speaking{
+      margin-top:18px;
+      padding:16px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      border:1px solid var(--border);
+      max-width:640px;
+    }
+
+    .speaking h2{
+      margin:0 0 10px 0;
+      font-size:1.05rem;
+      color:#0f1724;
+    }
+
+    .talk-table{
+      width:100%;
+      border-collapse:collapse;
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+      border:1px solid #e1e9f5;
+      font-size:0.9rem;
+    }
+
+    .talk-table th,
+    .talk-table td{
+      padding:8px 10px;
+      text-align:left;
+    }
+
+    .talk-table th{
+      background:#eef4ff;
+      color:#1b3556;
+      font-weight:700;
+      border-bottom:1px solid #dde6fa;
+    }
+
+    .row-teacher{
+      background:#e7f2ff;
+    }
+
+    .row-student{
+      background:#e8f7ef;
+    }
+
+    .talk-label{
+      font-weight:700;
+    }
+
+    .talk-percent{
+      font-weight:700;
+      color:#0f1724;
+    }
+
+    .talk-time{
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:0.9rem;
+      text-align:center;
+    }
+
+    @media (max-width:720px){
+      .card{padding:18px;border-radius:14px;}
+      .vocab-grid{flex-direction:column;}
+      .media-row{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Saudações, despedidas e vocabulário básico de sala de aula</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Ana &nbsp;•&nbsp;
+            <strong>Data:</strong> 19/03/2026
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="#" onclick="window.print();return false;">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#08325a;">
+            Revisão do pós-aula anterior, vocabulário inicial de sala, pronúncia com vogais longas e primeiras estruturas de greeting e goodbye.
+          </p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px 0;">
+              Nesta aula fizemos primeiro uma <strong>revisão do conteúdo anterior</strong>, retomando a lógica do sufixo <strong>-er</strong> para formar a pessoa que executa a ação, com exemplos como <em>paint → painter</em>, <em>drive → driver</em> e <em>sing → singer</em>. Também revisamos algumas palavras do vocabulário da última aula, como <em>jellyfish</em>, <em>snake</em>, <em>snack</em>, <em>bedroom</em> e <em>bathroom</em>, reforçando associações importantes para facilitar a memorização.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Depois começamos oficialmente o trabalho com o livro <strong>Connect Foundations</strong>, focando em um vocabulário essencial que vai aparecer o tempo todo nas aulas: <em>read, listen, repeat, write</em>, além de palavras de sala de aula como <em>pen, pencil, notebook, desk, table, chair</em>. Também falamos bastante sobre <strong>pronúncia</strong>, especialmente a diferença entre vogais longas e curtas, com exemplos como <em>read</em>, <em>meet</em> e <em>met</em>.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              A parte principal da aula foi o início das <strong>saudações e despedidas</strong>, que serão obrigatórias no começo e no fim de cada encontro. Praticamos expressões como <em>Good morning</em>, <em>Good afternoon</em>, <em>Good evening</em>, <em>How are you?</em>, <em>How’s everything?</em>, <em>How’s it going?</em>, além das respostas <em>I’m fine</em>, <em>Not bad</em>, <em>Great</em> e <em>So-so</em>. No fechamento, vimos <em>Goodbye</em>, <em>See you later</em>, <em>See you</em>, <em>Take care</em> e <em>Good night</em>, entendendo quando cada expressão é mais natural.
+            </p>
+            <p style="margin:0;">
+              Também houve uma conversa importante sobre <strong>hábito de revisão</strong>. Você comentou que já releu o pós-aula e começou a usar o <strong>Duolingo</strong> como apoio, o que é excelente. A ideia é que esse material vire uma base constante de revisão, especialmente para consolidar o vocabulário e fazer o inglês começar naturalmente pelo começo e pelo final da aula.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Key Vocabulary</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <h3>How’s it going?</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) Como está indo? / Como vão as coisas?</em><br>
+                <small>Hello, Ana. How’s it going?</small>
+              </p>
+            </div>
+            <div class="vocab green">
+              <h3>See you later</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) Até mais / Vejo você depois</em><br>
+                <small>Goodbye. See you later.</small>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Revisão da aula anterior</h3>
+            <ul>
+              <li><strong>paint → painter</strong> – pintar → pintor</li>
+              <li><strong>drive → driver</strong> – dirigir → motorista</li>
+              <li><strong>sing → singer</strong> – cantar → cantor(a)</li>
+              <li><strong>jellyfish</strong> – água-viva</li>
+              <li><strong>snake</strong> – cobra</li>
+              <li><strong>snack</strong> – lanche / petisco</li>
+              <li><strong>bed</strong> – cama</li>
+              <li><strong>bedroom</strong> – quarto</li>
+              <li><strong>bath</strong> – banho</li>
+              <li><strong>bathroom</strong> – banheiro</li>
+            </ul>
+
+            <h3>Vocabulário de sala de aula</h3>
+            <ul>
+              <li><strong>read</strong> – ler</li>
+              <li><strong>listen</strong> – ouvir / escutar</li>
+              <li><strong>repeat</strong> – repetir</li>
+              <li><strong>write</strong> – escrever</li>
+              <li><strong>pen</strong> – caneta</li>
+              <li><strong>pencil</strong> – lápis</li>
+              <li><strong>notebook</strong> – caderno</li>
+              <li><strong>book</strong> – livro</li>
+              <li><strong>chair</strong> – cadeira</li>
+              <li><strong>desk</strong> – escrivaninha / mesa de estudo ou trabalho</li>
+              <li><strong>table</strong> – mesa de jantar / mesa de uso geral</li>
+              <li><strong>board</strong> – quadro</li>
+              <li><strong>lesson</strong> – lição / aula</li>
+            </ul>
+
+            <h3>Saudações e respostas</h3>
+            <ul>
+              <li><strong>Good morning</strong> – bom dia</li>
+              <li><strong>Good afternoon</strong> – boa tarde</li>
+              <li><strong>Good evening</strong> – boa noite (na chegada / cumprimento)</li>
+              <li><strong>How are you?</strong> – como você está?</li>
+              <li><strong>How’s everything?</strong> – como está tudo?</li>
+              <li><strong>How’s it going?</strong> – como está indo?</li>
+              <li><strong>I’m fine</strong> – estou bem</li>
+              <li><strong>Not bad</strong> – não estou mal / tudo certo</li>
+              <li><strong>Great</strong> – ótimo</li>
+              <li><strong>So-so</strong> – mais ou menos</li>
+              <li><strong>And you?</strong> – e você?</li>
+            </ul>
+
+            <h3>Despedidas</h3>
+            <ul>
+              <li><strong>Goodbye</strong> – tchau</li>
+              <li><strong>See you later</strong> – até mais / vejo você depois</li>
+              <li><strong>See you</strong> – te vejo / até mais</li>
+              <li><strong>Take care</strong> – se cuida</li>
+              <li><strong>Good night</strong> – boa noite (na saída / despedida)</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases usadas em aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li>Painter, driver, singer.</li>
+              <li>Read here.</li>
+              <li>Listen to the audio.</li>
+              <li>Repeat with me.</li>
+              <li>Write.</li>
+              <li>Good morning.</li>
+              <li>Good afternoon.</li>
+              <li>Good evening.</li>
+              <li>Hi, John. How are you?</li>
+              <li>I’m fine, thank you.</li>
+              <li>Fine, thanks. And you?</li>
+              <li>How’s everything?</li>
+              <li>How’s it going?</li>
+              <li>Goodbye. See you later.</li>
+              <li>See you.</li>
+              <li>Take care.</li>
+              <li>Good night.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <ul>
+              <li><strong>Read</strong> não é <em>read</em> curto. A ideia foi reforçar a <strong>vogal longa</strong>: <strong>read</strong>.</li>
+              <li><strong>Lesson</strong>: o <strong>T é mudo</strong>. A pronúncia correta é <strong>lesson</strong>, não “less-ton”.</li>
+              <li><strong>Repeat</strong>: foi necessário alongar melhor a vogal em <strong>re-peat</strong>, evitando uma pronúncia curta demais.</li>
+              <li><strong>Write</strong>: atenção para não adicionar um <strong>“i” extra</strong> no final. A ideia é diminuir esse som final típico do português.</li>
+              <li><strong>Pencil</strong> não é <em>pincel</em>. A palavra correta para “pincel” em português é parecida visualmente, mas em inglês <strong>pencil = lápis</strong>.</li>
+              <li><strong>Notebook</strong> em inglês é <strong>caderno</strong>, não computador. Para o nosso “notebook” em português, o natural é <strong>laptop</strong>.</li>
+              <li><strong>Bed</strong> e <strong>bad</strong> não são a mesma coisa:<br>
+                <strong>bed</strong> = cama<br>
+                <strong>bad</strong> = ruim
+              </li>
+              <li><strong>Good evening</strong> e <strong>good night</strong> não são intercambiáveis:<br>
+                <strong>good evening</strong> = boa noite ao chegar / cumprimentar<br>
+                <strong>good night</strong> = boa noite ao sair / se despedir
+              </li>
+              <li><strong>Not bad</strong> precisa do <strong>not</strong>, não <em>no bad</em>. Aqui não é a palavra “no”, e sim a estrutura negativa <strong>not bad</strong>.</li>
+              <li><strong>How’s</strong> é a forma abreviada de <strong>how is</strong>. O objetivo foi mostrar que no inglês real a forma reduzida aparece o tempo todo.</li>
+              <li><strong>See you later</strong>: entender que <strong>see</strong> é o verbo “ver” e <strong>later</strong> é “depois”, formando a ideia de “vejo você depois”.</li>
+              <li><strong>Take care</strong> foi trabalhado como uma despedida natural equivalente a <strong>“se cuida”</strong>.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Transcrição &amp; Gravação</h2>
+          <div class="media-row">
+            <a class="media-btn" href="#" role="button">📄 Acessar transcrição</a>
+            <a
+              class="media-btn"
+              href="https://youtu.be/ZrILBSsGye4"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="button"
+              style="background:linear-gradient(180deg,#1f6fd1,#2f86e6);color:#fff;border:none;min-width:260px;"
+            >
+              🎥 Assistir gravação (acesso privado)
+            </a>
+          </div>
+        </section>
+
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr>
+                <th>Quem falou</th>
+                <th>Porcentagem</th>
+                <th>Duração aproximada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">72%</span></td>
+                <td class="talk-time">~36 minutos</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Ana</span></td>
+                <td><span class="talk-percent">28%</span></td>
+                <td class="talk-time">~14 minutos</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">
+              📌 <strong>Lição de casa (como combinado em aula):</strong>
+            </p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>LER o pós-aula de 2 a 3x na semana.</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:14px;">
+            <a class="btn" href="https://wa.me" style="background:#25D366;border-radius:10px;box-shadow:none;">
+              💬 Falar comigo no WhatsApp
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
